@@ -46,6 +46,7 @@ The information gathered includes:
 * Module name
 * Description of module
 * Link to source - a tag/commit in a publicly accessible git (preferably GitHub) repository 
+  * If on https://github.com/folio-org the tag/commit should be on the head of a branch starting with `release-` or `branch-`. This is Sonar's long-lived branch name pattern for overall code quality analysis.
 * List of related modules (e.g. is this a Frontend/backend pair?  Business logic/storage pair?  etc.)
 * Points of contact (Subject Matter / Domain / Technical)
   * Each point of contact's role should be clearly identified.
