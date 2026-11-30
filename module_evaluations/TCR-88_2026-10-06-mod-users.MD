@@ -123,31 +123,24 @@ Use these conventions to indicate the status of each criterion.
 
 
   - *Note: This applies to optional third-party integrations and their configurations only. Required environment variables (those without sensible defaults) should fail fast on startup per the Environment Variables Policy.*
+
 * [ ] UNACCEPTABLE Sonarqube hasn't identified any security issues, any high or greater severity issues, or excessive (>3%) duplication (6); and any disabled or intentionally ignored rules/recommendations are reasonably justified.
   - **Automated result: MANUAL REVIEW.** An earlier SonarCloud analysis was for `19.7.0-SNAPSHOT`, rather than the evaluated `v19.6.2` release.
-
-  - **Additional verification (November 13):** SonarCloud branch `b19.6.2` matches the release commit. Its quality gate passed, with no new issues or security hotspots reported and 0% new-code duplication.
-
-  - **Remaining work:** Because SonarCloud treats this as a short-lived branch, these results apply to new code rather than the entire module. Overall code-quality measurements and any disabled or intentionally ignored rules still need verification.
-
-  - **Conclusion: UNACCEPTABLE pending verification.** The release-matching results are encouraging, but they do not yet establish that every part of this criterion is satisfied.
-
+  - **Additional verification (November 30):** The SonarCloud long-lived branch `release-19.6.2` matches the evaluated release commit. Overall analysis reports A ratings for security, reliability, and maintainability; zero security issues; zero security hotspots; 0% code duplication; three reliability issues; and 26 maintainability issues. The quality gate is reported as not computed.
+  - **Remaining work:** Confirm the severity of the reported reliability and maintainability issues and verify whether any disabled or intentionally ignored rules are reasonably justified.
+  - **Conclusion: UNACCEPTABLE pending final verification.** The overall security and duplication measurements satisfy the corresponding requirements. The remaining portions of this criterion require confirmation.
+  - **Source:** [SonarCloud overall analysis — release-19.6.2](https://sonarcloud.io/summary/overall?id=org.folio%3Amod-users&branch=release-19.6.2).
   - See [Rule Customization](https://dev.folio.org/guides/code-analysis/#rule-customization) details.
+
 * [x] ACCEPTABLE Uses [officially supported](https://folio-org.atlassian.net/wiki/spaces/TC/pages/5053681/Officially+Supported+Technologies) build tools (3, 5, 13)
   - **Automated result: PASS.** The evaluator identified officially supported build tools.
 
-* [ ] UNACCEPTABLE Unit tests have 80% coverage or greater, and are based on [officially supported technologies](https://folio-org.atlassian.net/wiki/spaces/TC/pages/5053681/Officially+Supported+Technologies)[^1] (3, 4)
+* [x] ACCEPTABLE Unit tests have 80% coverage or greater, and are based on [officially supported technologies](https://folio-org.atlassian.net/wiki/spaces/TC/pages/5053681/Officially+Supported+Technologies)[^1] (3, 4)
   - **Automated result: MANUAL REVIEW (S013).** An earlier SonarCloud analysis reported 91.2% test coverage for a different commit, so that result could not establish coverage for `v19.6.2`.
-
-  - **Additional verification (November 13):** SonarCloud branch `b19.6.2` matches the evaluated release commit and reports **99.1% new-code coverage**. However, because SonarCloud treats this as a short-lived branch, the result does not establish overall module coverage.
-
-  - **Testing technologies:** The Trillium supported-technologies documentation confirms that the testing technologies used by the module are supported. This part of the criterion is satisfied.
-
-  - **Remaining work:** Obtain the **overall module coverage** measurement for `v19.6.2` and confirm that it meets the required 80%. A Technical Council reviewer has been asked how to obtain this measurement.
-
-  - **Conclusion: UNACCEPTABLE pending overall coverage verification.** The release-matching new-code coverage is encouraging, but the required overall coverage has not yet been confirmed. This is an evidence gap, not a confirmed failure to meet the coverage requirement.
-
-  - **Source:** [Trillium supported technologies](https://folio-org.atlassian.net/wiki/spaces/TC/pages/730891059/Trillium).
+  - **Additional verification (November 30):** The SonarCloud long-lived branch `release-19.6.2` matches the evaluated release commit `361c1ff7092752c164696152b2dc3c08606d83f5`. The overall analysis reports **91.2% coverage**, exceeding the required 80%.
+  - **Testing technologies:** The Trillium supported-technologies documentation confirms that the testing technologies used by the module are supported.
+  - **Conclusion: ACCEPTABLE.** Both the overall coverage and supported testing technology requirements are satisfied.
+  - **Sources:** [SonarCloud overall analysis — release-19.6.2](https://sonarcloud.io/summary/overall?id=org.folio%3Amod-users&branch=release-19.6.2) and [Trillium supported technologies](https://folio-org.atlassian.net/wiki/spaces/TC/pages/730891059/Trillium).
 
 * [x] ACCEPTABLE Assigned to exactly one application descriptor within the FOLIO Community LSP Platform, specified in the Jira task for this module evaluation (3, 5)
   - **Automated result: PASS.** The evaluator reported that the application-assignment requirement was satisfied.
